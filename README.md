@@ -11,9 +11,9 @@ Before your agent pays another agent, this skill checks:
 - **Reviewer quality**: Is a 5-star rating from trusted agents or throwaway accounts?
 - **Cross-chain laundering**: Does the agent have different reputations on different chains?
 - **Temporal anomalies**: Sudden review bursts, rating manipulation patterns
-- **Spam filtering**: 1,298+ spam feedbacks detected and excluded from scoring
+- **Spam filtering**: Known spam feedbacks detected via tag analysis and excluded from scoring
 
-Covers 80,749 agents across Base, Ethereum, BSC, Polygon, and Monad.
+Covers agents across 20 chains including Base, Ethereum, BSC, Celo, Gnosis, Optimism, Arbitrum, Avalanche, Polygon, Monad, and Solana. Call `/stats` for live counts.
 
 ## Install
 
@@ -35,22 +35,25 @@ Ask your agent:
 
 ## API
 
-No API key needed (beta). All endpoints at `https://api.thetrustlayer.xyz`
+No API key needed (beta). x402 micropayments on paid endpoints ($0.001 USDC per query). All endpoints at `https://api.thetrustlayer.xyz`
 
 | Endpoint | What it does |
 |----------|-------------|
-| `/trust/base:1378` | Full Sybil scan + trust score |
-| `/agent/base:1378` | Basic agent info |
-| `/leaderboard?chain=base` | Top agents (Sybil-filtered) |
-| `/stats` | Network-wide statistics |
+| `/trust/<chain>:<agentId>` | Full Sybil scan + trust score |
+| `/agent/<chain>:<agentId>` | Full agent profile, metadata, on-chain registration (paid) |
+| `/reviewer/<wallet>` | Reviewer quality score + history (paid) |
+| `/owner/<wallet>` | All agents owned by a wallet across chains (paid) |
+| `/history/<chain>:<agentId>` | Daily score time-series + volatility (paid) |
+| `/leaderboard?chain=base` | Top agents, Sybil-filtered |
+| `/stats` | Live network-wide statistics |
 
-Visual reports: `https://thetrustlayer.xyz/agent/base:1378`
+Visual reports: `https://thetrustlayer.xyz/agent/<chain>:<agentId>`
 
 ## Why this exists
 
 ERC-8004 gives agents on-chain ratings. But a 4.5-star agent with reviews from a Sybil ring is not a 4.5-star agent. The spec authors anticipated "specialized reputation aggregators" would provide advanced scoring intelligence. That's what this is.
 
-299 Sybil flags. 383 cross-chain identity groups. 6 detection methods. Daily updates.
+Six detection methods. Daily updates. 90-day score history retained.
 
 ## Links
 
